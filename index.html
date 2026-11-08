@@ -3,240 +3,690 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Landingpage Hero Preview - Handwerk 2.0</title>
+  <title>Moderner Webauftritt für Ihr Handwerk | Persönlich & Zuverlässig</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --primary: #2563eb;
-      --primary-hover: #1d4ed8;
-      --accent: #f59e0b;
-      --text-dark: #0f172a;
+      --bg-base: #f8fafc;
+      --bg-surface: #ffffff;
+      --text-main: #0f172a;
       --text-muted: #475569;
+      --text-light: #64748b;
+      --primary: #1e3a8a;       /* Solides, vertrauenswürdiges Dunkelblau */
+      --primary-hover: #1e40af;
+      --accent: #b45309;        /* Dezenter, warmer Handwerkston (Bernstein/Holz) */
+      --border-subtle: #e2e8f0;
+      --border-focus: #cbd5e1;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 8px 24px -4px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 16px 36px -6px rgba(15, 23, 42, 0.12);
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     }
 
     body {
+      background-color: var(--bg-base);
+      color: var(--text-main);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Controls Bar zur einfachen Begutachtung für den Auftraggeber */
+    .preview-bar {
+      position: sticky;
+      top: 0;
+      z-index: 999;
       background: #0f172a;
-      color: #fff;
-    }
-
-    /* Variant Selector Bar */
-    .variant-bar {
-      position: fixed;
-      top: 16px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 100;
-      background: rgba(15, 23, 42, 0.85);
-      backdrop-filter: blur(12px);
-      padding: 8px 16px;
-      border-radius: 9999px;
+      color: #e2e8f0;
+      padding: 10px 20px;
       display: flex;
-      gap: 12px;
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      box-shadow: 0 10px 25px rgba(0,0,0,0.4);
-    }
-
-    .variant-btn {
-      background: transparent;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      color: #fff;
-      padding: 6px 14px;
-      border-radius: 9999px;
-      cursor: pointer;
+      justify-content: space-between;
+      align-items: center;
       font-size: 13px;
-      font-weight: 500;
-      transition: all 0.2s ease;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
     }
 
-    .variant-btn.active, .variant-btn:hover {
-      background: var(--primary);
-      border-color: var(--primary);
-    }
-
-    /* Hero Section */
-    .hero {
-      position: relative;
-      min-height: 100vh;
+    .preview-bar-group {
       display: flex;
       align-items: center;
-      background-size: cover;
-      background-position: center right;
-      transition: background-image 0.4s ease;
+      gap: 16px;
     }
 
-    /* Subtle gradient overlay to guarantee text legibility on the left copy space */
-    .hero-overlay {
+    .preview-bar select, .preview-bar input[type="range"] {
+      cursor: pointer;
+      accent-color: #3b82f6;
+    }
+
+    .preview-bar select {
+      background: #1e293b;
+      color: #fff;
+      border: 1px solid #334155;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 13px;
+    }
+
+    /* Header / Navigation */
+    header {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-subtle);
+      position: sticky;
+      top: 45px;
+      z-index: 100;
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: var(--text-main);
+      text-decoration: none;
+      letter-spacing: -0.01em;
+    }
+
+    .logo-badge {
+      background: var(--primary);
+      color: #fff;
+      padding: 4px 8px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .nav-contact {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .nav-phone {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-phone:hover {
+      color: var(--primary);
+    }
+
+    .btn-nav {
+      background: var(--primary);
+      color: #ffffff;
+      padding: 9px 18px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: background 0.2s ease;
+    }
+
+    .btn-nav:hover {
+      background: var(--primary-hover);
+    }
+
+    /* Hero Section mit transparenter Hintergrundgrafik */
+    .hero-section {
+      position: relative;
+      overflow: hidden;
+      background: var(--bg-surface);
+      padding: 90px 24px 110px 24px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    /* Das Hintergrundbild liegt absolut und mit dezenter Transparenz im Hintergrund */
+    .hero-bg-layer {
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      background-image: url('assets/hero-background.jpg');
+      background-size: cover;
+      background-position: center right;
+      opacity: 0.18; /* Standard: Dezent und nicht dominierend */
+      transition: opacity 0.3s ease, background-image 0.4s ease;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Sanfter Verlauf, der das Bild von rechts nach links noch ruhiger auslaufen lässt */
+    .hero-gradient-overlay {
       position: absolute;
       inset: 0;
       background: linear-gradient(
         90deg, 
-        rgba(15, 23, 42, 0.95) 0%, 
-        rgba(15, 23, 42, 0.8) 35%, 
-        rgba(15, 23, 42, 0.3) 65%, 
-        rgba(15, 23, 42, 0.05) 100%
+        rgba(255, 255, 255, 0.98) 0%, 
+        rgba(255, 255, 255, 0.90) 45%, 
+        rgba(255, 255, 255, 0.70) 80%,
+        rgba(255, 255, 255, 0.40) 100%
       );
+      z-index: 2;
+      pointer-events: none;
     }
 
-    .container {
+    .hero-container {
       position: relative;
-      z-index: 10;
-      max-width: 1280px;
+      z-index: 3;
+      max-width: 1200px;
       margin: 0 auto;
-      padding: 0 32px;
-      width: 100%;
-    }
-
-    .hero-content {
-      max-width: 620px;
-    }
-
-    .badge {
-      display: inline-flex;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 48px;
       align-items: center;
-      gap: 6px;
-      background: rgba(37, 99, 235, 0.15);
-      border: 1px solid rgba(37, 99, 235, 0.4);
-      color: #60a5fa;
-      padding: 6px 14px;
-      border-radius: 9999px;
-      font-size: 13px;
+    }
+
+    .sub-tag {
+      display: inline-block;
+      font-size: 0.85rem;
       font-weight: 600;
-      margin-bottom: 20px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--primary);
+      margin-bottom: 14px;
     }
 
     h1 {
-      font-size: 3.2rem;
-      line-height: 1.15;
-      font-weight: 800;
+      font-size: 2.75rem;
+      line-height: 1.22;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 22px;
       letter-spacing: -0.02em;
-      margin-bottom: 20px;
     }
 
-    h1 span {
-      background: linear-gradient(135deg, #60a5fa 0%, #3b82f6 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+    h1 strong {
+      color: var(--primary);
+      font-weight: 700;
     }
 
-    p.lead {
-      font-size: 1.15rem;
-      line-height: 1.6;
-      color: #94a3b8;
+    .lead-text {
+      font-size: 1.18rem;
+      line-height: 1.65;
+      color: var(--text-muted);
       margin-bottom: 32px;
+      max-width: 620px;
     }
 
-    .cta-group {
+    .hero-actions {
       display: flex;
-      gap: 16px;
       align-items: center;
+      gap: 16px;
       flex-wrap: wrap;
+      margin-bottom: 36px;
     }
 
-    .btn-primary {
+    .btn-primary-large {
       background: var(--primary);
-      color: #fff;
+      color: #ffffff;
+      padding: 15px 28px;
+      border-radius: 8px;
+      text-decoration: none;
       font-size: 1rem;
       font-weight: 600;
-      padding: 14px 28px;
-      border-radius: 12px;
-      text-decoration: none;
-      box-shadow: 0 4px 16px rgba(37, 99, 235, 0.4);
-      transition: background 0.2s ease, transform 0.1s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: var(--shadow-sm);
+      transition: background 0.2s, transform 0.1s;
     }
 
-    .btn-primary:hover {
+    .btn-primary-large:hover {
       background: var(--primary-hover);
       transform: translateY(-1px);
     }
 
-    .btn-secondary {
-      background: rgba(255, 255, 255, 0.08);
-      color: #e2e8f0;
+    .btn-secondary-large {
+      background: #ffffff;
+      color: var(--text-main);
+      border: 1px solid var(--border-focus);
+      padding: 15px 24px;
+      border-radius: 8px;
+      text-decoration: none;
       font-size: 1rem;
       font-weight: 600;
-      padding: 14px 24px;
-      border-radius: 12px;
-      text-decoration: none;
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      transition: background 0.2s ease;
+      transition: background 0.2s, border-color 0.2s;
     }
 
-    .btn-secondary:hover {
-      background: rgba(255, 255, 255, 0.15);
+    .btn-secondary-large:hover {
+      background: #f1f5f9;
+      border-color: #94a3b8;
     }
 
-    .trust-stats {
-      margin-top: 48px;
+    .hero-trust-bullets {
       display: flex;
-      gap: 32px;
-      border-top: 1px solid rgba(255, 255, 255, 0.1);
-      padding-top: 24px;
+      flex-direction: column;
+      gap: 10px;
     }
 
-    .stat-item h4 {
-      font-size: 1.5rem;
+    .trust-bullet {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+
+    .trust-bullet svg {
+      color: #16a34a; /* Dezentes Grün */
+      flex-shrink: 0;
+    }
+
+    /* Kontaktkarte rechts */
+    .quick-contact-card {
+      background: #ffffff;
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 32px;
+      box-shadow: var(--shadow-md);
+      position: relative;
+    }
+
+    .quick-contact-card h3 {
+      font-size: 1.3rem;
       font-weight: 700;
-      color: #fff;
+      margin-bottom: 8px;
+      color: var(--text-main);
     }
 
-    .stat-item p {
+    .quick-contact-card p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
       font-size: 0.85rem;
-      color: #64748b;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--text-main);
+    }
+
+    .form-group input, .form-group select {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1px solid var(--border-focus);
+      border-radius: 6px;
+      font-size: 0.95rem;
+      background: #f8fafc;
+      transition: border 0.2s, background 0.2s;
+      outline: none;
+    }
+
+    .form-group input:focus, .form-group select:focus {
+      border-color: var(--primary);
+      background: #ffffff;
+      box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.1);
+    }
+
+    .btn-submit {
+      width: 100%;
+      background: var(--primary);
+      color: #fff;
+      padding: 13px;
+      border: none;
+      border-radius: 6px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn-submit:hover {
+      background: var(--primary-hover);
+    }
+
+    .card-footer-note {
+      margin-top: 12px;
+      font-size: 0.8rem;
+      color: var(--text-light);
+      text-align: center;
+    }
+
+    /* Leistungs-Pfeiler: Sachlich & Handwerker-Gerecht */
+    .values-section {
+      padding: 80px 24px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 56px auto;
+    }
+
+    .section-header h2 {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      letter-spacing: -0.01em;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+    }
+
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+    }
+
+    .value-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 28px;
+      transition: box-shadow 0.2s ease;
+    }
+
+    .value-box:hover {
+      box-shadow: var(--shadow-sm);
+    }
+
+    .value-box-number {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .value-box h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: var(--text-main);
+    }
+
+    .value-box p {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* Handwerker-Stimmen / Zitat */
+    .testimonial-bar {
+      background: #f1f5f9;
+      border-top: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 48px 24px;
+      text-align: center;
+    }
+
+    .testimonial-inner {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    blockquote {
+      font-size: 1.2rem;
+      font-style: italic;
+      color: var(--text-main);
+      margin-bottom: 16px;
+      line-height: 1.6;
+    }
+
+    .author {
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+
+    /* Footer */
+    footer {
+      background: #0f172a;
+      color: #94a3b8;
+      padding: 40px 24px;
+      font-size: 0.9rem;
+    }
+
+    .footer-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 24px;
+    }
+
+    .footer-links a {
+      color: #94a3b8;
+      text-decoration: none;
+    }
+
+    .footer-links a:hover {
+      color: #ffffff;
+    }
+
+    @media (max-width: 960px) {
+      .hero-container {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+      h1 {
+        font-size: 2.2rem;
+      }
+      .values-grid {
+        grid-template-columns: 1fr;
+      }
+      .preview-bar {
+        flex-direction: column;
+        gap: 8px;
+        align-items: flex-start;
+      }
+      header {
+        top: 80px;
+      }
     }
   </style>
 </head>
 <body>
 
-  <div class="variant-bar">
-    <button class="variant-btn active" onclick="switchBg('assets/hero-background.jpg', this)">Variante 1 (Loft / Werkstatt)</button>
-    <button class="variant-btn" onclick="switchBg('assets/hero-background-variant2.jpg', this)">Variante 2 (Studio / Handshake)</button>
+  <!-- Begutachtungsleiste: Transparenz & Bildauswahl interaktiv justieren -->
+  <div class="preview-bar">
+    <div class="preview-bar-group">
+      <span><strong>Hintergrund-Grafik:</strong></span>
+      <select id="bgSelect" onchange="changeBackground(this.value)">
+        <option value="assets/hero-background.jpg">Variante 1: Holzwerkstatt & Gründer</option>
+        <option value="assets/hero-background-variant2.jpg">Variante 2: Helles Studio & Handschlag</option>
+      </select>
+    </div>
+    <div class="preview-bar-group">
+      <label for="opacitySlider"><strong>Transparenz der Grafik:</strong> <span id="opacityVal">18%</span></label>
+      <input type="range" id="opacitySlider" min="5" max="50" value="18" oninput="updateOpacity(this.value)">
+    </div>
   </div>
 
-  <section class="hero" id="hero" style="background-image: url('assets/hero-background.jpg');">
-    <div class="hero-overlay"></div>
-    <div class="container">
-      <div class="hero-content">
-        <div class="badge">
-          🚀 Digitale Meisterklasse
-        </div>
-        <h1>Moderne Webseiten, die das <span>Handwerk verstehen.</span></h1>
-        <p class="lead">
-          Wir bringen echte Handwerkskunst ins digitale Zeitalter: Blitzschnelle Ladezeiten, automatisierte Kundenanfragen und ein Design, auf das du stolz sein kannst.
+  <!-- Navigation -->
+  <header>
+    <div class="nav-container">
+      <a href="#" class="logo">
+        <span class="logo-badge">Web & Handwerk</span>
+        <span>Linus Partner</span>
+      </a>
+      <div class="nav-contact">
+        <a href="tel:+49123456789" class="nav-phone">
+          📞 0800 123 456 7
+        </a>
+        <a href="#kontakt" class="btn-nav">Gespräch vereinbaren</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Bereich -->
+  <section class="hero-section">
+    <!-- Subtile, transparente Hintergrundgrafik -->
+    <div class="hero-bg-layer" id="heroBg"></div>
+    <!-- Weicher Farb- & Helligkeitsverlauf -->
+    <div class="hero-gradient-overlay"></div>
+
+    <div class="hero-container">
+      <div class="hero-text-col">
+        <span class="sub-tag">Verlässlicher Webauftritt für Fachbetriebe</span>
+        <h1>Wir unterstützen Sie dabei, Ihren Internetauftritt <strong>auf den Stand der Zeit</strong> zu bringen.</h1>
+        <p class="lead-text">
+          Gute Arbeit spricht sich herum – eine gepflegte Website sorgt dafür, dass neue Kunden, Bauherren und Auszubildende Ihren Betrieb sofort finden und den richtigen Eindruck bekommen. Ohne Fachchinesisch, ohne zeitraubenden Aufwand für Sie.
         </p>
-        <div class="cta-group">
-          <a href="#" class="btn-primary">Kostenloses Erstgespräch</a>
-          <a href="#" class="btn-secondary">Erfolgsgeschichten ansehen</a>
+
+        <div class="hero-actions">
+          <a href="#kontakt" class="btn-primary-large">
+            Unverbindlich beraten lassen
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+          <a href="#leistungen" class="btn-secondary-large">
+            Unser Ablauf
+          </a>
         </div>
 
-        <div class="trust-stats">
-          <div class="stat-item">
-            <h4>100%</h4>
-            <p>Mobiloptimiert & DSGVO</p>
+        <div class="hero-trust-bullets">
+          <div class="trust-bullet">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+            <span><strong>Fester persönlicher Ansprechpartner:</strong> Wir hören zu und sind bei Fragen direkt erreichbar.</span>
           </div>
-          <div class="stat-item">
-            <h4>< 1 Sek.</h4>
-            <p>PageSpeed Ladezeit</p>
+          <div class="trust-bullet">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+            <span><strong>Schlüsselfertig & gepflegt:</strong> Texte, Bilder und rechtliche Vorgaben übernehmen wir komplett.</span>
           </div>
-          <div class="stat-item">
-            <h4>3x mehr</h4>
-            <p>Qualifizierte Anfragen</p>
+          <div class="trust-bullet">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+            <span><strong>Klar lesbar auf jedem Smartphone:</strong> Schnelle Ladezeiten, Notdienst-Telefonnummer direkt klickbar.</span>
           </div>
+        </div>
+      </div>
+
+      <!-- Seriöse Kontaktanfrage ohne Hype -->
+      <div class="hero-form-col" id="kontakt">
+        <div class="quick-contact-card">
+          <h3>Kurzer Austausch am Telefon?</h3>
+          <p>Sagen Sie uns kurz, worum es geht. Wir melden uns verlässlich innerhalb eines Werktages bei Ihnen zurück.</p>
+          
+          <form onsubmit="event.preventDefault(); alert('Vielen Dank! Ihre Anfrage wurde simuliert erfasst.');">
+            <div class="form-group">
+              <label for="name">Ihr Name / Betrieb</label>
+              <input type="text" id="name" placeholder="z. B. Schreinerei Müller" required>
+            </div>
+            <div class="form-group">
+              <label for="gewerk">Gewerk / Branche</label>
+              <select id="gewerk">
+                <option value="holz">Holzbau / Schreinerei</option>
+                <option value="shk">Sanitär / Heizung / Klima</option>
+                <option value="elektro">Elektrotechnik</option>
+                <option value="dach">Dachdeckerei / Zimmerei</option>
+                <option value="bau">Bauunternehmen / Maler</option>
+                <option value="sonstiges">Sonstiges Handwerk</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="phone">Telefonnummer für den Rückruf</label>
+              <input type="tel" id="phone" placeholder="0171 / 1234567" required>
+            </div>
+            <button type="submit" class="btn-submit">Rückruf anfordern</button>
+            <div class="card-footer-note">
+              🔒 Keine Werbeanrufe. Ihre Daten werden nur für das Erstgespräch genutzt.
+            </div>
+          </form>
         </div>
       </div>
     </div>
   </section>
 
+  <!-- 3 klare Pfeiler ohne IT-Floskeln -->
+  <section class="values-section" id="leistungen">
+    <div class="section-header">
+      <h2>Was ein solider Webauftritt heute leisten muss</h2>
+      <p>Sie müssen sich nicht mit Programmierung oder IT-Trends beschäftigen. Dafür sind wir da. Wir achten auf das, was für Ihren Betrieb zählt:</p>
+    </div>
+
+    <div class="values-grid">
+      <div class="value-box">
+        <div class="value-box-number">01</div>
+        <h3>Klarheit statt Spielereien</h3>
+        <p>Kunden wollen auf einen Blick sehen: Was bieten Sie an? In welchem Umkreis arbeiten Sie? Und unter welcher Nummer erreicht man Sie direkt? Wir halten Ihre Seite übersichtlich und auf den Punkt.</p>
+      </div>
+
+      <div class="value-box">
+        <div class="value-box-number">02</div>
+        <h3>Echte Fotos Ihrer Arbeit</h3>
+        <p>Keine künstlichen Hochglanz-Agenturbilder, sondern echte Aufnahmen Ihrer Werkstatt, Baustellen und Ihres Teams. Das schafft sofort Vertrauen bei Kunden aus Ihrer Region.</p>
+      </div>
+
+      <div class="value-box">
+        <div class="value-box-number">03</div>
+        <h3>Dauerhafte Entlastung</h3>
+        <p>Ein Mitarbeiter scheidet aus? Sie bieten neue Leistungen an? Eine kurze Nachricht genügt und wir aktualisieren Ihre Seite. Sie müssen sich nicht in fremde Software einarbeiten.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bodenständiges Kunden-Zitat -->
+  <section class="testimonial-bar">
+    <div class="testimonial-inner">
+      <blockquote>
+        „Ich wollte einfach jemanden, der mir zuhört, weiß worauf es auf der Baustelle ankommt und mir die Sache mit der Website komplett abnimmt. Genau so hat es funktioniert.“
+      </blockquote>
+      <div class="author">— Thomas K., Inhaber Schreinerei & Innenausbau (48 Jahre)</div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-container">
+      <div>© 2026 Linus Web & Partner — Zeitgemäße Webseiten für das Handwerk.</div>
+      <div class="footer-links">
+        <a href="#">Impressum</a>
+        <a href="#">Datenschutz</a>
+        <a href="#">Kontakt</a>
+      </div>
+    </div>
+  </footer>
+
   <script>
-    function switchBg(src, btn) {
-      document.getElementById('hero').style.backgroundImage = "url('" + src + "')";
-      document.querySelectorAll('.variant-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
+    function changeBackground(path) {
+      document.getElementById('heroBg').style.backgroundImage = "url('" + path + "')";
+    }
+
+    function updateOpacity(val) {
+      const opacity = val / 100;
+      document.getElementById('heroBg').style.opacity = opacity;
+      document.getElementById('opacityVal').textContent = val + '%';
     }
   </script>
 </body>
