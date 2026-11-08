@@ -74,7 +74,7 @@
       font-size: 13px;
     }
 
-    /* Navigation */
+    /* Navigation: Garantiert einzeilig ohne Zeilenumbrüche */
     header {
       background: rgba(255, 255, 255, 0.95);
       backdrop-filter: blur(10px);
@@ -85,23 +85,28 @@
     }
 
     .nav-container {
-      max-width: 1200px;
+      max-width: 1380px;
       margin: 0 auto;
-      padding: 16px 24px;
+      padding: 14px 24px;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 16px;
+      flex-wrap: nowrap;
+      white-space: nowrap;
     }
 
     .logo {
       display: flex;
       align-items: center;
       gap: 10px;
-      font-weight: 700;
-      font-size: 1.15rem;
+      font-weight: 800;
+      font-size: 1.12rem;
       color: var(--text-main);
       text-decoration: none;
       letter-spacing: -0.01em;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .logo-badge {
@@ -110,20 +115,23 @@
       padding: 4px 8px;
       border-radius: 6px;
       font-size: 0.8rem;
-      font-weight: 700;
+      font-weight: 800;
     }
 
     .nav-menu {
       display: flex;
       align-items: center;
-      gap: 28px;
+      gap: 20px;
+      flex-wrap: nowrap;
+      white-space: nowrap;
     }
 
     .nav-menu a {
       color: var(--text-muted);
       text-decoration: none;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       font-weight: 600;
+      white-space: nowrap;
       transition: color 0.2s;
     }
 
@@ -134,14 +142,18 @@
     .nav-contact {
       display: flex;
       align-items: center;
-      gap: 18px;
+      gap: 16px;
+      flex-wrap: nowrap;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .nav-phone {
       color: var(--text-muted);
       text-decoration: none;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       font-weight: 600;
+      white-space: nowrap;
     }
 
     .nav-phone:hover {
@@ -154,8 +166,10 @@
       padding: 9px 18px;
       border-radius: 8px;
       text-decoration: none;
-      font-size: 0.9rem;
-      font-weight: 600;
+      font-size: 0.88rem;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
       transition: background 0.2s ease;
     }
 
@@ -927,6 +941,28 @@
       color: #ffffff;
     }
 
+    @media (max-width: 1240px) {
+      .nav-menu {
+        gap: 14px;
+      }
+      .nav-menu a {
+        font-size: 0.84rem;
+      }
+      .nav-phone {
+        font-size: 0.84rem;
+      }
+      .btn-nav {
+        padding: 8px 14px;
+        font-size: 0.84rem;
+      }
+    }
+
+    @media (max-width: 1040px) {
+      .nav-menu {
+        display: none;
+      }
+    }
+
     @media (max-width: 960px) {
       .stats-container, .core-grid, .stages-grid, .security-grid, .process-grid {
         grid-template-columns: 1fr;
@@ -939,9 +975,6 @@
         flex-direction: column;
         align-items: flex-start;
         padding: 32px 24px;
-      }
-      .nav-menu {
-        display: none;
       }
       .hero-text-col {
         padding: 24px;
@@ -986,10 +1019,10 @@
       </a>
 
       <nav class="nav-menu">
-        <a href="#angebote">Leistungen & Web</a>
-        <a href="#stufen">3 Stufen der Entlastung</a>
-        <a href="#rechner">Ersparnis berechnen</a>
-        <a href="#sicherheit">Datensicherheit</a>
+        <a href="#angebote">Leistungen</a>
+        <a href="#stufen">3 Stufen</a>
+        <a href="#rechner">Rechner</a>
+        <a href="#sicherheit">Sicherheit</a>
         <a href="#ablauf">Ablauf</a>
         <a href="#faq">FAQ</a>
       </nav>
