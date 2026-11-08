@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Moderner Webauftritt für Ihr Handwerk | Persönlich & Zuverlässig</title>
+  <title>LJ Digital Systems & Partner | Moderne Websites & Betriebsentlastung</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg-base: #f8fafc;
@@ -14,14 +14,15 @@
       --text-main: #0f172a;
       --text-muted: #475569;
       --text-light: #64748b;
-      --primary: #1e3a8a;       /* Solides, vertrauenswürdiges Dunkelblau */
+      --primary: #1e3a8a;       /* Solides Dunkelblau */
       --primary-hover: #1e40af;
-      --accent: #b45309;        /* Dezenter, warmer Handwerkston */
+      --primary-soft: #eff6ff;
+      --accent: #b45309;        /* Dezenter warmer Handwerkston */
       --border-subtle: #e2e8f0;
       --border-focus: #cbd5e1;
-      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
-      --shadow-md: 0 8px 24px -4px rgba(15, 23, 42, 0.08);
-      --shadow-lg: 0 16px 36px -6px rgba(15, 23, 42, 0.12);
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 10px 28px -4px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 20px 40px -10px rgba(15, 23, 42, 0.12);
     }
 
     * {
@@ -38,7 +39,7 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Begutachtungsleiste: Transparenz bis zu 100% einstellbar */
+    /* Begutachtungsleiste: Volle Transparenz von 0% bis 100% */
     .preview-bar {
       position: sticky;
       top: 0;
@@ -76,7 +77,7 @@
     /* Navigation */
     header {
       background: rgba(255, 255, 255, 0.95);
-      backdrop-filter: blur(8px);
+      backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border-subtle);
       position: sticky;
       top: 45px;
@@ -109,23 +110,38 @@
       padding: 4px 8px;
       border-radius: 6px;
       font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .nav-menu {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .nav-menu a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.92rem;
       font-weight: 600;
+      transition: color 0.2s;
+    }
+
+    .nav-menu a:hover {
+      color: var(--primary);
     }
 
     .nav-contact {
       display: flex;
       align-items: center;
-      gap: 20px;
+      gap: 18px;
     }
 
     .nav-phone {
       color: var(--text-muted);
       text-decoration: none;
-      font-size: 0.95rem;
-      font-weight: 500;
-      display: flex;
-      align-items: center;
-      gap: 6px;
+      font-size: 0.92rem;
+      font-weight: 600;
     }
 
     .nav-phone:hover {
@@ -147,19 +163,18 @@
       background: var(--primary-hover);
     }
 
-    /* Hero Section: Breiter Copy-Space links, freier Blick auf die Grafik rechts */
+    /* Hero Section: Hauchzarter Frosted Glass Look & Nano Banana 2 Hintergrund */
     .hero-section {
       position: relative;
       overflow: hidden;
       background: var(--bg-surface);
-      padding: 100px 24px 130px 24px;
+      padding: 90px 24px 120px 24px;
       border-bottom: 1px solid var(--border-subtle);
-      min-height: 82vh;
+      min-height: 84vh;
       display: flex;
       align-items: center;
     }
 
-    /* Das Hintergrundbild liegt absolut und ist von 0% bis 100% frei regelbar (Standard: 80%) */
     .hero-bg-layer {
       position: absolute;
       top: 0;
@@ -169,13 +184,12 @@
       background-image: url('assets/hero-background.jpg');
       background-size: cover;
       background-position: center right;
-      opacity: 0.80; /* Standard jetzt 80% */
+      opacity: 0.80; /* Standard auf 80% */
       transition: opacity 0.3s ease, background-image 0.4s ease;
       pointer-events: none;
       z-index: 1;
     }
 
-    /* Zarter Verlauf: Das Hintergrundbild scheint bei 80% brillant und klar durch */
     .hero-gradient-overlay {
       position: absolute;
       inset: 0;
@@ -200,45 +214,51 @@
 
     /* Hauchzarter Frosted-Glass Text-Container */
     .hero-text-col {
-      max-width: 700px;
+      max-width: 720px;
       background: rgba(255, 255, 255, 0.20);
       backdrop-filter: blur(8px) saturate(130%);
       -webkit-backdrop-filter: blur(8px) saturate(130%);
-      padding: 36px;
+      padding: 38px 42px;
       border-radius: 16px;
       border: 1px solid rgba(255, 255, 255, 0.45);
       box-shadow: 0 12px 36px -8px rgba(15, 23, 42, 0.10);
     }
 
     .sub-tag {
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
       font-size: 0.85rem;
-      font-weight: 600;
+      font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.05em;
       color: var(--primary);
-      margin-bottom: 14px;
+      margin-bottom: 16px;
+      background: rgba(239, 246, 255, 0.7);
+      padding: 4px 12px;
+      border-radius: 9999px;
+      border: 1px solid rgba(191, 219, 254, 0.6);
     }
 
     h1 {
-      font-size: 2.85rem;
+      font-size: 2.75rem;
       line-height: 1.22;
-      font-weight: 700;
+      font-weight: 800;
       color: var(--text-main);
-      margin-bottom: 22px;
+      margin-bottom: 20px;
       letter-spacing: -0.02em;
     }
 
     h1 strong {
       color: var(--primary);
-      font-weight: 700;
+      font-weight: 800;
     }
 
     .lead-text {
-      font-size: 1.18rem;
+      font-size: 1.15rem;
       line-height: 1.65;
-      color: var(--text-muted);
-      margin-bottom: 34px;
+      color: var(--text-main);
+      margin-bottom: 32px;
     }
 
     .hero-actions {
@@ -246,16 +266,16 @@
       align-items: center;
       gap: 16px;
       flex-wrap: wrap;
-      margin-bottom: 36px;
+      margin-bottom: 34px;
     }
 
     .btn-primary-large {
       background: var(--primary);
       color: #ffffff;
-      padding: 16px 30px;
+      padding: 16px 28px;
       border-radius: 8px;
       text-decoration: none;
-      font-size: 1.05rem;
+      font-size: 1.02rem;
       font-weight: 600;
       display: inline-flex;
       align-items: center;
@@ -270,36 +290,37 @@
     }
 
     .btn-secondary-large {
-      background: #ffffff;
+      background: rgba(255, 255, 255, 0.85);
       color: var(--text-main);
-      border: 1px solid var(--border-focus);
-      padding: 16px 26px;
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      padding: 16px 24px;
       border-radius: 8px;
       text-decoration: none;
-      font-size: 1.05rem;
+      font-size: 1.02rem;
       font-weight: 600;
+      backdrop-filter: blur(4px);
       transition: background 0.2s, border-color 0.2s;
     }
 
     .btn-secondary-large:hover {
-      background: #f1f5f9;
-      border-color: #94a3b8;
+      background: #ffffff;
+      border-color: #cbd5e1;
     }
 
     .hero-trust-bullets {
       display: flex;
       flex-direction: column;
-      gap: 12px;
-      border-top: 1px solid var(--border-subtle);
-      padding-top: 24px;
+      gap: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.5);
+      padding-top: 22px;
     }
 
     .trust-bullet {
       display: flex;
       align-items: center;
       gap: 10px;
-      font-size: 0.96rem;
-      color: var(--text-muted);
+      font-size: 0.94rem;
+      color: var(--text-main);
     }
 
     .trust-bullet svg {
@@ -307,105 +328,553 @@
       flex-shrink: 0;
     }
 
-    /* Leistungs-Pfeiler: Sachlich & Handwerker-Gerecht */
-    .values-section {
+    /* 4 Solide Kennzahlen / Werte */
+    .stats-bar {
+      background: #ffffff;
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 36px 24px;
+    }
+
+    .stats-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+
+    .stat-card {
+      padding: 12px 16px;
+      border-left: 3px solid var(--primary);
+    }
+
+    .stat-number {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+
+    .stat-title {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--text-main);
+      margin-bottom: 2px;
+    }
+
+    .stat-desc {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    /* Abschnitt 1: Die beiden Kernbereiche */
+    .core-section {
       padding: 88px 24px;
       max-width: 1200px;
       margin: 0 auto;
     }
 
-    .section-header {
+    .section-head {
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto 56px auto;
+    }
+
+    .section-head h2 {
+      font-size: 2.15rem;
+      font-weight: 800;
+      margin-bottom: 14px;
+      letter-spacing: -0.02em;
+    }
+
+    .section-head p {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      line-height: 1.6;
+    }
+
+    .core-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+    }
+
+    .core-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 36px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .core-card-header {
+      margin-bottom: 20px;
+    }
+
+    .core-tag {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    .core-card h3 {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 12px;
+    }
+
+    .core-card p.core-intro {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+
+    .core-features {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .core-features li {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      font-size: 0.94rem;
+      color: var(--text-main);
+    }
+
+    .core-features li svg {
+      color: #16a34a;
+      flex-shrink: 0;
+      margin-top: 3px;
+    }
+
+    /* Abschnitt 2: Das 3-Stufen-System zur Entlastung */
+    .stages-section {
+      background: #f1f5f9;
+      border-top: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 92px 24px;
+    }
+
+    .stages-container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .stages-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+      margin-top: 48px;
+    }
+
+    .stage-card {
+      background: #ffffff;
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 32px 26px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .stage-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .stage-card.featured {
+      border: 2px solid var(--primary);
+      box-shadow: var(--shadow-md);
+    }
+
+    .badge-popular {
+      position: absolute;
+      top: -12px;
+      right: 24px;
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 4px 12px;
+      border-radius: 9999px;
+    }
+
+    .stage-number {
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 6px;
+    }
+
+    .stage-card h3 {
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--text-main);
+    }
+
+    .stage-subtitle {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .stage-desc {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+      margin-bottom: 22px;
+    }
+
+    .stage-scope {
+      background: #f8fafc;
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-bottom: 22px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .stage-scope strong {
+      color: var(--text-main);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .stage-bullets {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+
+    .stage-bullets li {
+      font-size: 0.9rem;
+      color: var(--text-main);
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .stage-bullets li svg {
+      color: var(--primary);
+      flex-shrink: 0;
+      margin-top: 3px;
+    }
+
+    .stage-saving {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #15803d; /* Dunkelgrün */
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      padding: 8px 12px;
+      border-radius: 6px;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .btn-stage {
+      display: block;
+      text-align: center;
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid var(--primary);
+      color: var(--primary);
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .btn-stage:hover {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-stage.solid {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-stage.solid:hover {
+      background: var(--primary-hover);
+    }
+
+    /* Interaktiver Entlastungs-Rechner */
+    .calculator-section {
+      padding: 88px 24px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .calculator-card {
+      background: #ffffff;
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 44px;
+      box-shadow: var(--shadow-md);
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 44px;
+      align-items: center;
+    }
+
+    .calc-slider-group {
+      margin-bottom: 28px;
+    }
+
+    .calc-slider-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    .calc-slider-val {
+      color: var(--primary);
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+
+    .calc-range {
+      width: 100%;
+      height: 6px;
+      border-radius: 4px;
+      background: #e2e8f0;
+      outline: none;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .calc-result-box {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 12px;
+      padding: 32px 28px;
+      text-align: center;
+    }
+
+    .calc-result-title {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 12px;
+    }
+
+    .calc-result-hours {
+      font-size: 2.8rem;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+
+    .calc-result-sub {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    .calc-recommendation {
+      background: #ffffff;
+      border: 1px solid #bfdbfe;
+      border-radius: 8px;
+      padding: 12px;
+      font-size: 0.88rem;
+      color: var(--text-main);
+      margin-bottom: 20px;
+      line-height: 1.45;
+    }
+
+    /* Datensicherheit & Kontrolle */
+    .security-section {
+      background: #0f172a;
+      color: #ffffff;
+      padding: 88px 24px;
+    }
+
+    .security-container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .security-head {
       text-align: center;
       max-width: 680px;
       margin: 0 auto 56px auto;
     }
 
-    .section-header h2 {
+    .security-head h2 {
       font-size: 2.1rem;
-      font-weight: 700;
-      margin-bottom: 14px;
-      letter-spacing: -0.01em;
+      font-weight: 800;
+      margin-bottom: 12px;
     }
 
-    .section-header p {
-      color: var(--text-muted);
+    .security-head p {
+      color: #94a3b8;
       font-size: 1.05rem;
     }
 
-    .values-grid {
+    .security-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 32px;
+      gap: 28px;
     }
 
-    .value-box {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
+    .security-box {
+      background: #1e293b;
+      border: 1px solid #334155;
       border-radius: 12px;
-      padding: 32px 28px;
-      box-shadow: var(--shadow-sm);
-      transition: box-shadow 0.2s ease;
+      padding: 32px 24px;
     }
 
-    .value-box:hover {
-      box-shadow: var(--shadow-md);
+    .security-icon {
+      font-size: 1.5rem;
+      color: #60a5fa;
+      margin-bottom: 16px;
     }
 
-    .value-box-number {
-      font-size: 1.3rem;
-      font-weight: 700;
-      color: var(--primary);
-      margin-bottom: 14px;
-    }
-
-    .value-box h3 {
-      font-size: 1.2rem;
+    .security-box h3 {
+      font-size: 1.18rem;
       font-weight: 700;
       margin-bottom: 10px;
-      color: var(--text-main);
+      color: #ffffff;
     }
 
-    .value-box p {
-      font-size: 0.95rem;
-      color: var(--text-muted);
+    .security-box p {
+      font-size: 0.92rem;
+      color: #94a3b8;
       line-height: 1.6;
     }
 
-    /* Bodenständiges Zitat */
-    .testimonial-bar {
-      background: #f1f5f9;
-      border-top: 1px solid var(--border-subtle);
-      border-bottom: 1px solid var(--border-subtle);
-      padding: 56px 24px;
-      text-align: center;
+    /* Der 4-Schritte-Ablauf */
+    .process-section {
+      padding: 88px 24px;
+      max-width: 1200px;
+      margin: 0 auto;
     }
 
-    .testimonial-inner {
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      margin-top: 52px;
+    }
+
+    .process-col {
+      background: #ffffff;
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 28px 22px;
+      position: relative;
+    }
+
+    .process-num {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .process-time {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-light);
+      background: #f1f5f9;
+      padding: 3px 8px;
+      border-radius: 4px;
+    }
+
+    .process-col h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--text-main);
+    }
+
+    .process-col p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    /* FAQ */
+    .faq-section {
+      background: #f8fafc;
+      border-top: 1px solid var(--border-subtle);
+      padding: 88px 24px;
+    }
+
+    .faq-container {
       max-width: 820px;
       margin: 0 auto;
     }
 
-    blockquote {
-      font-size: 1.25rem;
-      font-style: italic;
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-top: 40px;
+    }
+
+    .faq-item {
+      background: #ffffff;
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 22px 24px;
+    }
+
+    .faq-item h4 {
+      font-size: 1.05rem;
+      font-weight: 700;
       color: var(--text-main);
-      margin-bottom: 18px;
+      margin-bottom: 8px;
+    }
+
+    .faq-item p {
+      font-size: 0.94rem;
+      color: var(--text-muted);
       line-height: 1.6;
     }
 
-    .author {
-      font-weight: 600;
-      font-size: 0.95rem;
-      color: var(--text-muted);
-    }
-
-    /* Aufruf-Banner am Seitenende zur Beratung */
+    /* Bottom Banner */
     .bottom-cta-banner {
       background: #ffffff;
       border: 1px solid var(--border-subtle);
       border-radius: 16px;
       max-width: 1200px;
-      margin: 60px auto 80px auto;
+      margin: 40px auto 80px auto;
       padding: 48px;
       display: flex;
       justify-content: space-between;
@@ -415,21 +884,22 @@
     }
 
     .bottom-cta-text h3 {
-      font-size: 1.6rem;
-      font-weight: 700;
+      font-size: 1.7rem;
+      font-weight: 800;
       margin-bottom: 8px;
+      letter-spacing: -0.01em;
     }
 
     .bottom-cta-text p {
       color: var(--text-muted);
-      font-size: 1rem;
+      font-size: 1.05rem;
     }
 
     /* Footer */
     footer {
       background: #0f172a;
       color: #94a3b8;
-      padding: 40px 24px;
+      padding: 44px 24px;
       font-size: 0.9rem;
     }
 
@@ -440,7 +910,7 @@
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 16px;
+      gap: 20px;
     }
 
     .footer-links {
@@ -458,16 +928,26 @@
     }
 
     @media (max-width: 960px) {
-      h1 {
-        font-size: 2.2rem;
-      }
-      .values-grid {
+      .stats-container, .core-grid, .stages-grid, .security-grid, .process-grid {
         grid-template-columns: 1fr;
+      }
+      .calculator-card {
+        grid-template-columns: 1fr;
+        padding: 28px;
       }
       .bottom-cta-banner {
         flex-direction: column;
         align-items: flex-start;
         padding: 32px 24px;
+      }
+      .nav-menu {
+        display: none;
+      }
+      .hero-text-col {
+        padding: 24px;
+      }
+      h1 {
+        font-size: 2.15rem;
       }
       .preview-bar {
         flex-direction: column;
@@ -501,107 +981,433 @@
   <header>
     <div class="nav-container">
       <a href="index.html" class="logo">
-        <span class="logo-badge">Web & Handwerk</span>
-        <span>Linus Partner</span>
+        <span class="logo-badge">LJ</span>
+        <span>LJ Digital Systems</span>
       </a>
+
+      <nav class="nav-menu">
+        <a href="#angebote">Leistungen & Web</a>
+        <a href="#stufen">3 Stufen der Entlastung</a>
+        <a href="#rechner">Ersparnis berechnen</a>
+        <a href="#sicherheit">Datensicherheit</a>
+        <a href="#ablauf">Ablauf</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
       <div class="nav-contact">
         <a href="tel:+49123456789" class="nav-phone">
           📞 0800 123 456 7
         </a>
-        <a href="beratung.html" class="btn-nav">Gespräch vereinbaren</a>
+        <a href="beratung.html" class="btn-nav">Erstgespräch vereinbaren</a>
       </div>
     </div>
   </header>
 
-  <!-- Hero Bereich -->
+  <!-- Hero Bereich mit hauchzartem Frosted Glass & Nano Banana 2 Grafik -->
   <section class="hero-section">
-    <!-- Subtile oder voll sichtbare Hintergrundgrafik (0% bis 100%) -->
     <div class="hero-bg-layer" id="heroBg"></div>
-    <!-- Sanfter Verlauf für erstklassige Lesbarkeit des Textes -->
     <div class="hero-gradient-overlay" id="heroOverlay"></div>
 
     <div class="hero-container">
       <div class="hero-text-col">
-        <span class="sub-tag">Verlässlicher Webauftritt für Fachbetriebe</span>
+        <span class="sub-tag">
+          🚀 Digitale Systeme für wachsende Unternehmen
+        </span>
         <h1>Wir unterstützen Sie dabei, Ihren Internetauftritt <strong>auf den Stand der Zeit</strong> zu bringen.</h1>
         <p class="lead-text">
-          Gute Arbeit spricht sich herum – eine gepflegte Website sorgt dafür, dass neue Kunden, Bauherren und Auszubildende Ihren Betrieb sofort finden und den richtigen Eindruck bekommen. Ohne Fachchinesisch, ohne zeitraubenden Aufwand für Sie.
+          Gute Arbeit spricht sich herum – eine zeitgemäße Website und intelligente Entlastung im Hintergrund sorgen dafür, dass neue Kunden Ihren Betrieb sofort finden, qualifizierte Anfragen stellen und zeitraubende Büroarbeit spürbar weniger wird. Persönlich, verständlich und ohne Fachchinesisch.
         </p>
 
         <div class="hero-actions">
           <a href="beratung.html" class="btn-primary-large">
-            Unverbindlich beraten lassen
+            Kostenlose Potenzialanalyse anfordern
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
           </a>
-          <a href="#leistungen" class="btn-secondary-large">
-            Unser Ablauf
+          <a href="#stufen" class="btn-secondary-large">
+            Die 3 Entlastungs-Stufen ansehen
           </a>
         </div>
 
         <div class="hero-trust-bullets">
           <div class="trust-bullet">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-            <span><strong>Fester persönlicher Ansprechpartner:</strong> Wir hören zu und sind bei Fragen direkt erreichbar.</span>
+            <span><strong>Fester persönlicher Ansprechpartner:</strong> Sie sprechen direkt mit den Entwicklern – keine anonyme Agentur.</span>
           </div>
           <div class="trust-bullet">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-            <span><strong>Schlüsselfertig & gepflegt:</strong> Texte, Bilder und rechtliche Vorgaben übernehmen wir komplett.</span>
+            <span><strong>100% DSGVO & Datenkontrolle:</strong> Geschützter Zugriff auf Firmenspeicher, vertrauliche Chef-Ordner bleiben gesperrt.</span>
           </div>
           <div class="trust-bullet">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-            <span><strong>Klar lesbar auf jedem Smartphone:</strong> Schnelle Ladezeiten, Notdienst-Telefonnummer direkt klickbar.</span>
+            <span><strong>Schlüsselfertig ohne Ausfallzeit:</strong> Wir richten alles im Hintergrund ein, während Ihr Betrieb wie gewohnt weiterläuft.</span>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 3 klare Pfeiler ohne IT-Floskeln -->
-  <section class="values-section" id="leistungen">
-    <div class="section-header">
-      <h2>Was ein solider Webauftritt heute leisten muss</h2>
-      <p>Sie müssen sich nicht mit Programmierung oder IT-Trends beschäftigen. Dafür sind wir da. Wir achten auf das, was für Ihren Betrieb zählt:</p>
-    </div>
-
-    <div class="values-grid">
-      <div class="value-box">
-        <div class="value-box-number">01</div>
-        <h3>Klarheit statt Spielereien</h3>
-        <p>Kunden wollen auf einen Blick sehen: Was bieten Sie an? In welchem Umkreis arbeiten Sie? Und unter welcher Nummer erreicht man Sie direkt? Wir halten Ihre Seite übersichtlich und auf den Punkt.</p>
+  <!-- 4 Solide Kennzahlen / Werte -->
+  <section class="stats-bar">
+    <div class="stats-container">
+      <div class="stat-card">
+        <div class="stat-number">24/7</div>
+        <div class="stat-title">Rund um die Uhr ansprechbar</div>
+        <div class="stat-desc">Keine verlorene Kundenanfrage mehr nach Feierabend oder am Wochenende.</div>
       </div>
 
-      <div class="value-box">
-        <div class="value-box-number">02</div>
-        <h3>Echte Fotos Ihrer Arbeit</h3>
-        <p>Keine künstlichen Hochglanz-Agenturbilder, sondern echte Aufnahmen Ihrer Werkstatt, Baustellen und Ihres Teams. Das schafft sofort Vertrauen bei Kunden aus Ihrer Region.</p>
+      <div class="stat-card">
+        <div class="stat-number">-80%</div>
+        <div class="stat-title">Weniger Routine-Büroarbeit</div>
+        <div class="stat-desc">Vorqualifizierte Anfragedaten, schnelle Unterlagensuche & vorbereitete Angebote.</div>
       </div>
 
-      <div class="value-box">
-        <div class="value-box-number">03</div>
-        <h3>Dauerhafte Entlastung</h3>
-        <p>Ein Mitarbeiter scheidet aus? Sie bieten neue Leistungen an? Eine kurze Nachricht genügt und wir aktualisieren Ihre Seite. Sie müssen sich nicht in fremde Software einarbeiten.</p>
+      <div class="stat-card">
+        <div class="stat-number">100%</div>
+        <div class="stat-title">Volle Datenkontrolle</div>
+        <div class="stat-desc">Strikte Freigaben für Ihren Firmenspeicher. Kein öffentliches KI-Training.</div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-number">1:1</div>
+        <div class="stat-title">Persönlich & Maßgeschneidert</div>
+        <div class="stat-desc">Passt sich nahtlos an Ihre bestehende Ordnerstruktur und Programme an.</div>
       </div>
     </div>
   </section>
 
-  <!-- Bodenständiges Kunden-Zitat -->
-  <section class="testimonial-bar">
-    <div class="testimonial-inner">
-      <blockquote>
-        „Ich wollte einfach jemanden, der mir zuhört, weiß worauf es auf der Baustelle ankommt und mir die Sache mit der Website komplett abnimmt. Genau so hat es funktioniert.“
-      </blockquote>
-      <div class="author">— Thomas K., Inhaber Schreinerei & Innenausbau (48 Jahre)</div>
+  <!-- Abschnitt 1: Die beiden Kernangebote -->
+  <section class="core-section" id="angebote">
+    <div class="section-head">
+      <h2>Alles aus einer Hand: Starker Auftritt & ruhigeres Büro</h2>
+      <p>Viele kleine und mittelständische Betriebe verlieren täglich wertvolle Zeit durch unvollständige Anfragen, ständige Telefonunterbrechungen und mühsame Zettelwirtschaft. Wir lösen beides mit einem verlässlichen Gesamtsystem.</p>
+    </div>
+
+    <div class="core-grid">
+      <!-- Angebot 1: Website -->
+      <div class="core-card">
+        <div>
+          <div class="core-tag">Säule 01 • Digitaler Auftritt</div>
+          <h3>Website-Überarbeitung & Relaunch</h3>
+          <p class="core-intro">Wir überarbeiten Ihre bestehende Internetseite von Grund auf oder entwickeln Ihren neuen Auftritt: Modern, extrem schnell und so aufgebaut, dass Besucher zu echten Anfragen werden.</p>
+          <ul class="core-features">
+            <li>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              <span><strong>Klarer, seriöser erster Eindruck:</strong> Hochwertiges Design, das Ihre echte Handwerksqualität widerspiegelt.</span>
+            </li>
+            <li>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              <span><strong>Auf jedem Smartphone perfekt:</strong> Blitzschnelle Ladezeit, kinderleichte Bedienung, Anruf-Button sofort erreichbar.</span>
+            </li>
+            <li>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              <span><strong>Smarte Kundenanfrage-Strecke:</strong> Erfasst Projektumfang, Ort und Fotos strukturiert – kein langes Nachfragen mehr.</span>
+            </li>
+          </ul>
+        </div>
+        <a href="beratung.html" class="btn-stage solid">Website unverbindlich prüfen lassen →</a>
+      </div>
+
+      <!-- Angebot 2: Assistenz & Automatisierung -->
+      <div class="core-card">
+        <div>
+          <div class="core-tag">Säule 02 • Büro-Entlastung</div>
+          <h3>Intelligente digitale Assistenz</h3>
+          <p class="core-intro">Keine Spielerei: Unsere digitalen Assistenten übernehmen die zeitraubenden Routinen in Ihrem Betrieb – vom 24/7-Kundenempfang bis zum Durchsuchen Ihrer Preislisten und Dokumente.</p>
+          <ul class="core-features">
+            <li>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              <span><strong>Anfragen vorqualifizieren:</strong> Nimmt Interessenten auch abends an und sammelt alle Eckdaten für Ihr Angebot.</span>
+            </li>
+            <li>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              <span><strong>Sicherer Zugriff auf Firmenspeicher:</strong> Findet Preislisten, alte Angebote und Kundenakten in Sekunden.</span>
+            </li>
+            <li>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              <span><strong>In 3 Stufen erweiterbar:</strong> Starten Sie klein und erweitern Sie das System, wenn Ihr Betrieb wächst.</span>
+            </li>
+          </ul>
+        </div>
+        <a href="#stufen" class="btn-stage">Die 3 Stufen ansehen ↓</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Abschnitt 2: Die 3 Stufen der Entlastung -->
+  <section class="stages-section" id="stufen">
+    <div class="stages-container">
+      <div class="section-head">
+        <h2>Die 3 Stufen unserer digitalen Assistenz</h2>
+        <p>Sie starten genau mit dem Umfang, der heute zu Ihrem Betrieb passt. Jeder Schritt ist modular aufgebaut und lässt sich jederzeit erweitern.</p>
+      </div>
+
+      <div class="stages-grid">
+        <!-- Stufe 1 -->
+        <div class="stage-card">
+          <div>
+            <div class="stage-number">Stufe 1 • Starter</div>
+            <h3>Smart Frontdesk</h3>
+            <div class="stage-subtitle">Kundenkontakt & Vorqualifizierung</div>
+            <p class="stage-desc">Ihr verlässlicher digitaler Empfang auf der Website. Beantwortet häufige Fragen rund um die Uhr und erfasst Projektanfragen vollständig.</p>
+            
+            <div class="stage-scope">
+              <strong>System-Anbindung:</strong>
+              Website-Chat • FAQ-Wissensbasis • E-Mail-Weiterleitung
+            </div>
+
+            <ul class="stage-bullets">
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>24/7 Sofort-Antworten auf Standardfragen</span>
+              </li>
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Fragt Ort, Umfang, Wunschtermin & Fotos ab</span>
+              </li>
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Morgens liegen fertige Anfragedaten im Postfach</span>
+              </li>
+            </ul>
+          </div>
+          <div>
+            <div class="stage-saving">⏱ Spart ~4–6 Std. Telefonzeit / Woche</div>
+            <a href="beratung.html?stufe=1" class="btn-stage">Stufe 1 unverbindlich anfragen</a>
+          </div>
+        </div>
+
+        <!-- Stufe 2 (Hervorgehoben) -->
+        <div class="stage-card featured">
+          <div class="badge-popular">Beliebteste Wahl für Betriebe</div>
+          <div>
+            <div class="stage-number">Stufe 2 • Pro</div>
+            <h3>Wissens- & Büro-Assistent</h3>
+            <div class="stage-subtitle">Speicherzugriff & Angebotsentlastung</div>
+            <p class="stage-desc">Greift geschützt auf Ihre freigegebenen Dokumente, Preislisten und Vorlagen zu. Bereitet Angebote vor und nimmt Ihrem Team das Suchen ab.</p>
+
+            <div class="stage-scope">
+              <strong>System-Anbindung:</strong>
+              Alles aus Stufe 1 + Interner Firmenspeicher + Kalender & E-Mail
+            </div>
+
+            <ul class="stage-bullets">
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Findet Preislisten, Kundenakten & PDFs in Sekunden</span>
+              </li>
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Bereitet Angebotsentwürfe nach Ihren Vorgaben vor</span>
+              </li>
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>1-Klick-Freigabe: Sie behalten immer die volle Kontrolle</span>
+              </li>
+            </ul>
+          </div>
+          <div>
+            <div class="stage-saving">⏱ Spart ~8–15 Std. Büroarbeit / Woche</div>
+            <a href="beratung.html?stufe=2" class="btn-stage solid">Stufe 2 unverbindlich anfragen</a>
+          </div>
+        </div>
+
+        <!-- Stufe 3 -->
+        <div class="stage-card">
+          <div>
+            <div class="stage-number">Stufe 3 • Voll-Integration</div>
+            <h3>Vernetzter Betriebs-Assistent</h3>
+            <div class="stage-subtitle">Systemübergreifende Abläufe</div>
+            <p class="stage-desc">Vernetzt mit Firmennetzwerk, Speicher, Kalender und Branchensoftware. Führt komplette Arbeitsabläufe nach Bestätigung selbstständig aus.</p>
+
+            <div class="stage-scope">
+              <strong>System-Anbindung:</strong>
+              Gesamtes Firmennetz • CRM / ERP • Branchenprogramme • Schnittstellen
+            </div>
+
+            <ul class="stage-bullets">
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Verbindet Kundenanfrage, Kalender & Materiallisten</span>
+              </li>
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Automatisches Anlegen von Projektordnern & Akten</span>
+              </li>
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Maximale Automatisierung für den gesamten Betrieb</span>
+              </li>
+            </ul>
+          </div>
+          <div>
+            <div class="stage-saving">⏱ Spart ~15–25+ Std. Büroarbeit / Woche</div>
+            <a href="beratung.html?stufe=3" class="btn-stage">Stufe 3 unverbindlich anfragen</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Abschnitt 3: Interaktiver Entlastungs-Rechner -->
+  <section class="calculator-section" id="rechner">
+    <div class="calculator-card">
+      <div>
+        <span class="sub-tag">Zeitersparnis ermitteln</span>
+        <h2 style="font-size: 1.85rem; font-weight: 800; margin-bottom: 12px;">Wie viel Arbeitszeit verliert Ihr Betrieb jeden Monat?</h2>
+        <p style="color: var(--text-muted); font-size: 0.96rem; margin-bottom: 28px;">
+          Stellen Sie kurz Ihren geschätzten wöchentlichen Aufwand ein. Der Rechner ermittelt sofort, wie viele Stunden Sie pro Monat gewinnen:
+        </p>
+
+        <div class="calc-slider-group">
+          <div class="calc-slider-header">
+            <span>Anfragen, Anrufe & E-Mails pro Woche:</span>
+            <span class="calc-slider-val" id="inquiriesVal">25 Anfragen</span>
+          </div>
+          <input type="range" class="calc-range" id="inquiriesRange" min="5" max="100" value="25" oninput="calculateSavings()">
+        </div>
+
+        <div class="calc-slider-group">
+          <div class="calc-slider-header">
+            <span>Bürozeit für Angebote, Unterlagen & Termine:</span>
+            <span class="calc-slider-val" id="adminVal">12 Std. / Woche</span>
+          </div>
+          <input type="range" class="calc-range" id="adminRange" min="2" max="40" value="12" oninput="calculateSavings()">
+        </div>
+      </div>
+
+      <div class="calc-result-box">
+        <div class="calc-result-title">Ihr geschätzter Zeitgewinn:</div>
+        <div class="calc-result-hours" id="hoursResult">ca. 46 Std.</div>
+        <div class="calc-result-sub" id="daysResult">entspricht ca. 69 gewonnenen Arbeitstagen / Jahr</div>
+        
+        <div class="calc-recommendation" id="calcRec">
+          <strong>Empfehlung: Stufe 2 (Büro-Assistent)</strong><br>
+          Der größte Hebel für Ihren Betrieb: Schneller Zugriff auf alte Dokumente und automatische Angebots-Vorarbeit.
+        </div>
+
+        <a href="beratung.html" class="btn-primary-large" style="width: 100%; justify-content: center;">
+          Ergebnis im Gespräch prüfen →
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Abschnitt 4: Datensicherheit & Freigaben -->
+  <section class="security-section" id="sicherheit">
+    <div class="security-container">
+      <div class="security-head">
+        <h2>Volle Sicherheit & Kontrolle über Ihre Betriebsdaten</h2>
+        <p>Ihre Firmendokumente, Kundenkontakte und Kalkulationen sind Ihr wertvollstes Gut. Bei uns arbeitet kein System unkontrolliert.</p>
+      </div>
+
+      <div class="security-grid">
+        <div class="security-box">
+          <div class="security-icon">🔒</div>
+          <h3>Exakte Ordner- & Leserechte</h3>
+          <p>Sie bestimmen auf den Ordner genau, worauf zugegriffen werden darf – z. B. nur Preislisten und öffentliche Unterlagen. Chef-Ordner, Buchhaltung und private Notizen bleiben komplett gesperrt.</p>
+        </div>
+
+        <div class="security-box">
+          <div class="security-icon">✍️</div>
+          <h3>1-Klick-Freigabe durch Sie</h3>
+          <p>Ein Angebot oder eine wichtige Nachricht wird niemals unbemerkt verschickt. Das System bereitet alles vor und legt es Ihnen zur kurzen Bestätigung vor. Sie behalten das letzte Wort.</p>
+        </div>
+
+        <div class="security-box">
+          <div class="security-icon">🛡️</div>
+          <h3>Kein öffentliches KI-Training</h3>
+          <p>Ihre Betriebsdaten und Kundendaten bleiben streng geschützt und DSGVO-konform. Es werden keinerlei Firmendaten genutzt, um fremde oder öffentliche KI-Modelle zu füttern.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Abschnitt 5: Der 4-Schritte-Ablauf -->
+  <section class="process-section" id="ablauf">
+    <div class="section-head">
+      <h2>In 4 klaren Schritten zu Ihrem System</h2>
+      <p>Sie müssen sich um keine Technik kümmern. Wir richten alles schlüsselfertig ein, während Ihr Betrieb ungestört weiterläuft.</p>
+    </div>
+
+    <div class="process-grid">
+      <div class="process-col">
+        <div class="process-num">
+          <span>01</span>
+          <span class="process-time">15–20 Min.</span>
+        </div>
+        <h3>Potenzialanalyse</h3>
+        <p>Wir klären kurz am Telefon, wo aktuell die meiste Zeit verloren geht und ob eine neue Website, Stufe 1, 2 oder 3 am meisten Sinn macht.</p>
+      </div>
+
+      <div class="process-col">
+        <div class="process-num">
+          <span>02</span>
+          <span class="process-time">Konzept</span>
+        </div>
+        <h3>Maßgeschneiderter Aufbau</h3>
+        <p>Wir legen gemeinsam das Aussehen der Website und die exakten Berechtigungen für Speicher und Ordner verbindlich fest.</p>
+      </div>
+
+      <div class="process-col">
+        <div class="process-num">
+          <span>03</span>
+          <span class="process-time">Ohne Ausfall</span>
+        </div>
+        <h3>Einrichtung & Testlauf</h3>
+        <p>Wir bauen die Website und binden die Systeme sauber an. Vor dem Start testen wir alle Abläufe gemeinsam auf Herz und Nieren.</p>
+      </div>
+
+      <div class="process-col">
+        <div class="process-num">
+          <span>04</span>
+          <span class="process-time">Dauerhaft</span>
+        </div>
+        <h3>Go-Live & Betreuung</h3>
+        <p>Ab Tag 1 spart das System Zeit. Wir bleiben als persönlicher Ansprechpartner an Ihrer Seite und halten die Technik aktuell.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Abschnitt 6: FAQ -->
+  <section class="faq-section" id="faq">
+    <div class="faq-container">
+      <div class="section-head" style="margin-bottom: 32px;">
+        <h2>Häufige Fragen & klare Antworten</h2>
+        <p>Verständliche Antworten zu Sicherheit, Kosten und dem praktischen Ablauf.</p>
+      </div>
+
+      <div class="faq-list">
+        <div class="faq-item">
+          <h4>Wie sicher ist es, wenn ein System auf unsere internen Dokumente zugreift?</h4>
+          <p>Höchste Sicherheit steht an erster Stelle: Der Assistent erhält niemals unbeschränkten Zugriff, sondern liest nur exakt die Ordner, die Sie ausdrücklich freigeben (z. B. Produktkataloge oder Preislisten). Vor jedem Versand erhalten Sie eine 1-Klick-Freigabe. Ihre Geschäftsdaten werden niemals für öffentliches KI-Training genutzt.</p>
+        </div>
+
+        <div class="faq-item">
+          <h4>Können wir erst mit einer Website-Überarbeitung oder Stufe 1 starten?</h4>
+          <p>Ja, genau das ist der Gedanke hinter unserem modularen Aufbau. Die meisten Kunden beginnen mit einer modernen Website und Stufe 1 (24/7 Kundenkontakt) oder Stufe 2 (Büro-Entlastung) und erweitern das System später bei Bedarf.</p>
+        </div>
+
+        <div class="faq-item">
+          <h4>Was kostet die Zusammenarbeit?</h4>
+          <p>Da jeder Betrieb andere Programme und Ordnerstrukturen nutzt, gibt es bei uns keine starren Einheitstarife. Im kostenlosen 15-Minuten-Erstgespräch schauen wir uns Ihren tatsächlichen Bedarf an und erstellen ein transparentes Festpreis-Angebot – ohne versteckte Folgekosten.</p>
+        </div>
+
+        <div class="faq-item">
+          <h4>Setzen Sie auch individuelle Sonderwünsche um?</h4>
+          <p>Sehr gerne. Ob automatische Foto- und Aufmaß-Erkennung, Schnittstellen zu spezieller Handwerkersoftware oder ein Telefon-Assistent: Die 3 Stufen sind unser solides Fundament, Sonderwünsche setzen wir individuell für Sie um.</p>
+        </div>
+      </div>
     </div>
   </section>
 
   <!-- Unterer Beratungs-Aufruf -->
   <section class="bottom-cta-banner">
     <div class="bottom-cta-text">
-      <h3>Bereit für einen zeitgemäßen Auftritt?</h3>
-      <p>Lassen Sie uns unverbindlich prüfen, was wir für Ihren Betrieb verbessern können.</p>
+      <h3>Möchten Sie Ihren Betrieb spürbar entlasten?</h3>
+      <p>Lassen Sie uns unverbindlich prüfen, welche Stufe Ihnen am meisten Zeit und Nerven spart.</p>
     </div>
     <a href="beratung.html" class="btn-primary-large">
-      Jetzt unverbindlich anfragen
+      Kostenlose Potenzialanalyse vereinbaren
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
     </a>
   </section>
@@ -609,11 +1415,14 @@
   <!-- Footer -->
   <footer>
     <div class="footer-container">
-      <div>© 2026 Linus Web & Partner — Zeitgemäße Webseiten für das Handwerk.</div>
+      <div>
+        <strong>LJ Digital Systems</strong> • Moderne Websites & digitale Betriebsentlastung.<br>
+        <span style="font-size: 0.85rem; color: #64748b;">E-Mail: lj.systems.de@gmail.com • Handschlagqualität & 100% DSGVO</span>
+      </div>
       <div class="footer-links">
         <a href="#">Impressum</a>
         <a href="#">Datenschutz</a>
-        <a href="beratung.html">Beratung anfragen</a>
+        <a href="beratung.html">Erstgespräch anfragen</a>
       </div>
     </div>
   </footer>
@@ -628,6 +1437,35 @@
       document.getElementById('heroBg').style.opacity = opacity;
       document.getElementById('opacityVal').textContent = val + '%';
     }
+
+    function calculateSavings() {
+      const inq = parseInt(document.getElementById('inquiriesRange').value);
+      const admin = parseInt(document.getElementById('adminRange').value);
+
+      document.getElementById('inquiriesVal').textContent = inq + ' Anfragen';
+      document.getElementById('adminVal').textContent = admin + ' Std. / Woche';
+
+      // Ersparnis Formel: ca. 60% der Admin-Zeit + ca. 12 Minuten pro vorqualifizierter Anfrage
+      const savedAdminHoursMonth = (admin * 4.3) * 0.65;
+      const savedInqHoursMonth = (inq * 4.3 * 12) / 60;
+      const totalHours = Math.round(savedAdminHoursMonth + savedInqHoursMonth);
+      const workDays = Math.round(totalHours * 12 / 8);
+
+      document.getElementById('hoursResult').textContent = 'ca. ' + totalHours + ' Std.';
+      document.getElementById('daysResult').textContent = 'entspricht ca. ' + workDays + ' gewonnenen Arbeitstagen / Jahr';
+
+      const recBox = document.getElementById('calcRec');
+      if (inq < 15 && admin < 8) {
+        recBox.innerHTML = '<strong>Empfehlung: Stufe 1 (Smart Frontdesk)</strong><br>Optimal für den Einstieg: Nimmt Anfragen 24/7 an und liefert fertige Eckdaten.';
+      } else if (inq >= 15 && admin < 20) {
+        recBox.innerHTML = '<strong>Empfehlung: Stufe 2 (Wissens- & Büro-Assistent)</strong><br>Der größte Hebel für Ihren Betrieb: Spart Zettelwirtschaft, findet Dokumente und bereitet Angebote vor.';
+      } else {
+        recBox.innerHTML = '<strong>Empfehlung: Stufe 3 (Vernetzter Betriebs-Assistent)</strong><br>Maximale Entlastung: Verbindet Speicher, Kalender und Fachsoftware für automatische End-to-End Abläufe.';
+      }
+    }
+
+    // Initiale Berechnung beim Laden
+    calculateSavings();
   </script>
 </body>
 </html>
