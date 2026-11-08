@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Unverbindlich beraten lassen | Linus Web & Partner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-base: #f8fafc;
+      --bg-surface: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --text-light: #64748b;
+      --primary: #1e3a8a;
+      --primary-hover: #1e40af;
+      --accent: #b45309;
+      --border-subtle: #e2e8f0;
+      --border-focus: #cbd5e1;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 10px 30px -5px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 20px 40px -10px rgba(15, 23, 42, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-base);
+      color: var(--text-main);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Controls Bar: Transparenz bis zu 100% */
+    .preview-bar {
+      position: sticky;
+      top: 0;
+      z-index: 999;
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 10px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .preview-bar-group {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .preview-bar select, .preview-bar input[type="range"] {
+      cursor: pointer;
+      accent-color: #3b82f6;
+    }
+
+    .preview-bar select {
+      background: #1e293b;
+      color: #fff;
+      border: 1px solid #334155;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 13px;
+    }
+
+    /* Header */
+    header {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-subtle);
+      position: sticky;
+      top: 45px;
+      z-index: 100;
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: var(--text-main);
+      text-decoration: none;
+      letter-spacing: -0.01em;
+    }
+
+    .logo-badge {
+      background: var(--primary);
+      color: #fff;
+      padding: 4px 8px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .nav-back-link {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: color 0.2s;
+    }
+
+    .nav-back-link:hover {
+      color: var(--primary);
+    }
+
+    /* Beratungs-Hauptbereich */
+    .consulting-main {
+      position: relative;
+      flex: 1;
+      padding: 60px 24px 80px 24px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Hintergrund-Grafik Layer (0 bis 100% regelbar) */
+    .bg-layer {
+      position: absolute;
+      inset: 0;
+      background-image: url('assets/hero-background.jpg');
+      background-size: cover;
+      background-position: center right;
+      opacity: 0.15; /* Standard dezent */
+      transition: opacity 0.3s ease, background-image 0.4s ease;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .bg-gradient-overlay {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at center, rgba(248, 250, 252, 0.85) 0%, rgba(248, 250, 252, 0.96) 100%);
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .content-container {
+      position: relative;
+      z-index: 3;
+      max-width: 1050px;
+      width: 100%;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1.05fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    /* Linke Spalte: Information & Sicherheit */
+    .info-column {
+      padding-right: 12px;
+    }
+
+    .breadcrumb {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      font-size: 2.35rem;
+      line-height: 1.25;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 18px;
+      letter-spacing: -0.02em;
+    }
+
+    .lead-desc {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      line-height: 1.65;
+      margin-bottom: 32px;
+    }
+
+    .process-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .step-item {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+
+    .step-badge {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .step-text h4 {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text-main);
+      margin-bottom: 2px;
+    }
+
+    .step-text p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .direct-contact-hint {
+      margin-top: 32px;
+      padding: 16px 20px;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .direct-contact-hint a {
+      color: var(--primary);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    /* Rechte Spalte: Die saubere Kontaktkarte */
+    .quick-contact-card {
+      background: #ffffff;
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 36px;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .quick-contact-card h3 {
+      font-size: 1.45rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--text-main);
+    }
+
+    .quick-contact-card p.intro {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+      line-height: 1.55;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--text-main);
+    }
+
+    .form-group input, .form-group select {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid var(--border-focus);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      background: #f8fafc;
+      transition: border 0.2s, background 0.2s;
+      outline: none;
+      font-family: inherit;
+    }
+
+    .form-group input:focus, .form-group select:focus {
+      border-color: var(--primary);
+      background: #ffffff;
+      box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.1);
+    }
+
+    .btn-submit {
+      width: 100%;
+      background: var(--primary);
+      color: #fff;
+      padding: 15px;
+      border: none;
+      border-radius: 8px;
+      font-size: 1.05rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-submit:hover {
+      background: var(--primary-hover);
+      transform: translateY(-1px);
+    }
+
+    .card-footer-note {
+      margin-top: 14px;
+      font-size: 0.82rem;
+      color: var(--text-light);
+      text-align: center;
+      line-height: 1.4;
+    }
+
+    /* Bestätigungs-Meldung bei Absenden */
+    .success-box {
+      display: none;
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      border-radius: 8px;
+      padding: 24px;
+      text-align: center;
+      color: #065f46;
+    }
+
+    .success-box h4 {
+      font-size: 1.2rem;
+      margin-bottom: 8px;
+    }
+
+    /* Footer */
+    footer {
+      background: #0f172a;
+      color: #94a3b8;
+      padding: 32px 24px;
+      font-size: 0.9rem;
+      margin-top: auto;
+    }
+
+    .footer-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 24px;
+    }
+
+    .footer-links a {
+      color: #94a3b8;
+      text-decoration: none;
+    }
+
+    .footer-links a:hover {
+      color: #ffffff;
+    }
+
+    @media (max-width: 900px) {
+      .content-container {
+        grid-template-columns: 1fr;
+        gap: 36px;
+      }
+      .quick-contact-card {
+        padding: 24px;
+      }
+      header {
+        top: 80px;
+      }
+      .preview-bar {
+        flex-direction: column;
+        gap: 8px;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Begutachtungsleiste: Volle Transparenz bis 100% -->
+  <div class="preview-bar">
+    <div class="preview-bar-group">
+      <span><strong>Hintergrund-Grafik:</strong></span>
+      <select id="bgSelect" onchange="changeBackground(this.value)">
+        <option value="assets/hero-background.jpg">Variante 1: Holzwerkstatt & Gründer</option>
+        <option value="assets/hero-background-variant2.jpg">Variante 2: Helles Studio & Handschlag</option>
+      </select>
+    </div>
+    <div class="preview-bar-group">
+      <label for="opacitySlider"><strong>Transparenz:</strong> <span id="opacityVal">15%</span></label>
+      <input type="range" id="opacitySlider" min="0" max="100" value="15" oninput="updateOpacity(this.value)">
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header>
+    <div class="nav-container">
+      <a href="index.html" class="logo">
+        <span class="logo-badge">Web & Handwerk</span>
+        <span>Linus Partner</span>
+      </a>
+      <a href="index.html" class="nav-back-link">
+        ← Zurück zur Startseite
+      </a>
+    </div>
+  </header>
+
+  <!-- Beratungs-Inhalt -->
+  <main class="consulting-main">
+    <div class="bg-layer" id="pageBg"></div>
+    <div class="bg-gradient-overlay"></div>
+
+    <div class="content-container">
+      <!-- Linke Seite: Klarheit und Vertrauen -->
+      <div class="info-column">
+        <div class="breadcrumb">
+          Gesprächstermin anfragen
+        </div>
+        <h1>Nehmen wir uns 10 Minuten Zeit für Ihren Betrieb.</h1>
+        <p class="lead-desc">
+          Sie schildern uns kurz, wo der Schuh drückt oder was Sie vorhaben. Wir geben Ihnen eine ehrliche Einschätzung, was für Ihren Betrieb Sinn macht – ganz ohne Fachchinesisch oder Verkaufsdruck.
+        </p>
+
+        <div class="process-steps">
+          <div class="step-item">
+            <div class="step-badge">1</div>
+            <div class="step-text">
+              <h4>Kurzer Anruf zum Wunschtermin</h4>
+              <p>Wir rufen Sie zu der Zeit an, die am besten in Ihren Arbeitsalltag oder zu Ihrem Feierabend passt.</p>
+            </div>
+          </div>
+
+          <div class="step-item">
+            <div class="step-badge">2</div>
+            <div class="step-text">
+              <h4>Bestehenden Auftritt unverbindlich prüfen</h4>
+              <p>Falls Sie bereits eine Website haben, werfen wir vorab einen Blick darauf: Mobilfähigkeit, Auffindbarkeit und Rechtssicherheit.</p>
+            </div>
+          </div>
+
+          <div class="step-item">
+            <div class="step-badge">3</div>
+            <div class="step-text">
+              <h4>Verständlicher Vorschlag ohne Risiko</h4>
+              <p>Sie entscheiden in aller Ruhe, ob und wie wir Sie unterstützen dürfen. Handschlagqualität steht an erster Stelle.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="direct-contact-hint">
+          Lieber direkt telefonieren? Rufen Sie uns gerne direkt an: <br>
+          <a href="tel:+49123456789">📞 0800 123 456 7</a> (Mo – Fr von 07:30 bis 18:00 Uhr)
+        </div>
+      </div>
+
+      <!-- Rechte Seite: Das ausgelagerte Kontaktformular -->
+      <div class="form-column">
+        <div class="quick-contact-card">
+          <div id="formContainer">
+            <h3>Kurzer Austausch am Telefon?</h3>
+            <p class="intro">Sagen Sie uns kurz, worum es geht. Wir melden uns verlässlich innerhalb eines Werktages bei Ihnen zurück.</p>
+            
+            <form onsubmit="handleSubmit(event)">
+              <div class="form-group">
+                <label for="name">Ihr Name / Betrieb</label>
+                <input type="text" id="name" placeholder="z. B. Schreinerei Müller" required>
+              </div>
+
+              <div class="form-group">
+                <label for="gewerk">Gewerk / Branche</label>
+                <select id="gewerk">
+                  <option value="holz">Holzbau / Schreinerei</option>
+                  <option value="shk">Sanitär / Heizung / Klima</option>
+                  <option value="elektro">Elektrotechnik</option>
+                  <option value="dach">Dachdeckerei / Zimmerei</option>
+                  <option value="bau">Bauunternehmen / Maler</option>
+                  <option value="sonstiges">Sonstiges Handwerk</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="phone">Telefonnummer für den Rückruf</label>
+                <input type="tel" id="phone" placeholder="0171 / 1234567" required>
+              </div>
+
+              <div class="form-group">
+                <label for="time">Bevorzugte Rückruf-Zeit</label>
+                <select id="time">
+                  <option value="morgens">Frühmorgens vor Baustelle (07:30 - 08:30)</option>
+                  <option value="mittags">Mittagszeit (12:00 - 13:30)</option>
+                  <option value="nachmittags" selected>Nachmittags / Feierabend (ab 16:30)</option>
+                  <option value="egal">Jederzeit tagsüber möglich</option>
+                </select>
+              </div>
+
+              <button type="submit" class="btn-submit">
+                Rückruf anfordern
+              </button>
+
+              <div class="card-footer-note">
+                🔒 Keine Werbeanrufe. Ihre Daten werden nur für das Erstgespräch genutzt.
+              </div>
+            </form>
+          </div>
+
+          <div id="successBox" class="success-box">
+            <h4>Vielen Dank!</h4>
+            <p>Wir haben Ihre Rückruf-Anfrage erhalten und melden uns zur gewünschten Zeit bei Ihnen.</p>
+            <p style="margin-top: 14px;"><a href="index.html" style="color: var(--primary); font-weight: 600;">Zurück zur Startseite</a></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-container">
+      <div>© 2026 Linus Web & Partner — Zeitgemäße Webseiten für das Handwerk.</div>
+      <div class="footer-links">
+        <a href="#">Impressum</a>
+        <a href="#">Datenschutz</a>
+        <a href="index.html">Startseite</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function changeBackground(path) {
+      document.getElementById('pageBg').style.backgroundImage = "url('" + path + "')";
+    }
+
+    function updateOpacity(val) {
+      const opacity = val / 100;
+      document.getElementById('pageBg').style.opacity = opacity;
+      document.getElementById('opacityVal').textContent = val + '%';
+    }
+
+    function handleSubmit(e) {
+      e.preventDefault();
+      document.getElementById('formContainer').style.display = 'none';
+      document.getElementById('successBox').style.display = 'block';
+    }
+  </script>
+</body>
+</html>
