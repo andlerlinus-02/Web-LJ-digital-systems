@@ -135,7 +135,7 @@ export const SERVICES: ServiceDetail[] = [
         label: "Nahtloser Start",
         detail:
           "Ihre Website geht ohne Ausfallzeit online. Änderungen übernehmen wir auf kurzen Zuruf.",
-        image: "/assets/step-redesign-4.png",
+        image: "/assets/step-redesign-4.png?v=2",
         imageAlt: "Jasper bei der entspannten Übergabe des neuen Webauftritts",
       },
     ],
@@ -183,7 +183,7 @@ export const SERVICES: ServiceDetail[] = [
         label: "Unterlagen auswählen",
         detail:
           "Sie bestimmen exakt, welche PDFs, FAQs oder Preislisten freigegeben werden. Vertrauliches bleibt gesperrt.",
-        image: "/assets/step-ki-1.png",
+        image: "/assets/step-ki-1.png?v=2",
         imageAlt: "Jasper wählt gemeinsam mit einem Betriebsinhaber die freigegebenen Unterlagen aus",
       },
       {
@@ -273,7 +273,7 @@ export const SERVICES: ServiceDetail[] = [
         label: "Freigeben & absenden",
         detail:
           "Sie passen bei Bedarf ein Detail an und senden mit einem Klick – schnell und 100 % sicher.",
-        image: "/assets/step-email-4.png",
+        image: "/assets/step-email-4.png?v=2",
         imageAlt: "Jasper bestätigt einen geprüften Antwort-Entwurf per 1-Klick-Freigabe",
       },
     ],
@@ -342,7 +342,7 @@ export const SERVICES: ServiceDetail[] = [
         label: "Übergabe & Checkliste",
         detail:
           "Sie erhalten eine verständliche Übersicht aller technischen Einstellungen für Ihre Unterlagen.",
-        image: "/assets/step-seo-4.png",
+        image: "/assets/step-seo-4.png?v=2",
         imageAlt: "Jasper übergibt die fertige Technik-Checkliste persönlich an den Betriebsinhaber",
       },
     ],
@@ -407,20 +407,21 @@ export const PACKAGES: PackageTier[] = [
 export const TEAM_MEMBERS: TeamMember[] = [
   {
     name: "Linus",
-    role: "Mitgründer · Webarchitektur & KI-Systeme",
-    focus: "Moderne Webentwicklung, RAG-Wissensdatenbanken & Technik",
-    bio: "Entwickelt schnelle, ruhige Websysteme und verbindet Ihre Betriebsdokumente sauber mit moderner KI-Technik – damit aus komplexer Technologie ein verlässliches Werkzeug im Alltag wird.",
+    role: "Mitgründer · Webarchitektur/Technik & Beratung",
+    focus:
+      "Moderne Websites (Next.js), KI-Assistenten auf eigenen Daten (RAG) & persönliche Beratung",
+    bio: "Baut schnelle, übersichtliche Websites, richtet KI-Assistenten ein, die gezielt aus Ihren eigenen Unterlagen antworten (RAG), und berät Sie verständlich zu allen technischen Fragen.",
     photo: "/assets/ref-linus.png",
     photoAlt: "Studio-Porträt von Linus (LJ Digital Systems)",
     initials: "LI",
   },
   {
     name: "Jasper",
-    role: "Mitgründer · Design, Beratung & Abläufe",
-    focus: "Gestaltung, persönliche Beratung vor Ort & E-Mail-Workflows",
-    bio: "Übersetzt Ihre täglichen Betriebsabläufe in klare Websites und verständliche Kundenstrecken – direkt im Gespräch vor Ort, ohne Fachchinesisch und mit Blick fürs Wesentliche.",
-    photo: "/assets/ref-jasper.png",
-    photoAlt: "Charakter-Porträt von Jasper (Platzhalter bis zum echten Foto)",
+    role: "Mitgründer · Vertrieb & Finanzen",
+    focus: "Kundenkontakt im Taunus, Angebote, Preiskalkulation & Rechnungen",
+    bio: "Ist Ihr Ansprechpartner für Erstgespräche und Angebote. Er behält Kosten, Verträge und Rechnungen im Blick, damit von der ersten Anfrage bis zum Abschluss alles fair und nachvollziehbar bleibt.",
+    photo: "/assets/jasper-landgraf-portrait.jpg",
+    photoAlt: "Porträt von Jasper Landgraf (LJ Digital Systems)",
     initials: "JA",
   },
 ];

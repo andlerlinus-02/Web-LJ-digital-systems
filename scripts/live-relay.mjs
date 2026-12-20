@@ -65,7 +65,7 @@ const KNOWLEDGE_BASE = [
     title: "Wer sind die Ansprechpartner (Linus & Jasper)?",
     keywords: ["ansprechpartner", "team", "linus", "jasper", "gründer", "wer steckt dahinter", "kontakt", "telefon", "email", "vor ort", "termin"],
     content:
-      "Hinter LJ Digital Systems stehen die beiden Mitgründer Linus und Jasper aus dem Taunus. Bei uns gibt es keine anonyme Agentur-Hotline: Linus verantwortet Technik, Webarchitektur, Next.js-Entwicklung und KI-Systeme (RAG). Jasper verantwortet Design, persönliche Erstgespräche vor Ort, Strukturierung der Inhalte und die E-Mail-Entwurfslogik. Da wir direkt im Taunus zu Hause sind, kommen wir für ein Kennenlernen gerne persönlich im Betrieb vorbei. Kontakt per Formular auf der Website oder per E-Mail an lj.systems.de@gmail.com.",
+      "Hinter LJ Digital Systems stehen die beiden Mitgründer Linus und Jasper aus dem Taunus. Bei uns gibt es keine anonyme Agentur-Hotline: Linus verantwortet Webarchitektur/Technik, Next.js-Entwicklung, KI-Systeme (RAG) und persönliche Beratung. Jasper verantwortet Vertrieb, Kundenkontakt, transparente Angebote und Finanzen. Da wir direkt im Taunus zu Hause sind, kommen wir für ein Kennenlernen gerne persönlich im Betrieb vorbei. Kontakt per Formular auf der Website oder per E-Mail an lj.systems.de@gmail.com.",
   },
   {
     id: "doc-03-website-redesign",

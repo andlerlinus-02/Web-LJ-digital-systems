@@ -55,8 +55,8 @@ Viele richtig gute Betriebe in unserer Region haben eine veraltete Website, die 
     ],
     content: `Hinter LJ Digital Systems stehen die beiden Mitgründer Linus und Jasper aus dem Taunus. Bei uns gibt es keine anonyme Agentur-Hotline und keinen ständigen Ansprechpartner-Wechsel – Sie sprechen direkt mit den Entwicklern, die Ihr System bauen:
 
-- Linus (Mitgründer · Technik, Webarchitektur & KI-Systeme): Verantwortlich für moderne Next.js-Webentwicklung, den Aufbau der RAG-Wissensdatenbanken, sichere API-Anbindungen und technische Performance.
-- Jasper (Mitgründer · Design, Beratung & Betriebsabläufe): Verantwortlich für klares, seriöses Webdesign, persönliche Erstgespräche vor Ort, Strukturierung Ihrer Inhalte und die maßgeschneiderte E-Mail-Entwurfslogik.
+- Linus (Mitgründer · Webarchitektur/Technik & Beratung): Verantwortlich für moderne Next.js-Webentwicklung, den Aufbau der RAG-Wissensdatenbanken, sichere API-Anbindungen, technische Performance und persönliche Beratung.
+- Jasper (Mitgründer · Vertrieb & Finanzen): Verantwortlich für Vertrieb, Kundenkontakt, transparente Angebote und die kaufmännische Abwicklung.
 
 Da wir direkt im Taunus zu Hause sind, kommen wir für ein Kennenlernen, für Fotos oder zur Abholung von Unterlagen gerne persönlich in Ihrem Betrieb vorbei. Kontaktieren können Sie uns jederzeit über das Beratungsformular auf der Website oder per E-Mail an lj.systems.de@gmail.com.`,
   },

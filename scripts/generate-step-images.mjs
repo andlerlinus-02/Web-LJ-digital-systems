@@ -52,7 +52,7 @@ const OPENROUTER_HEADERS = {
 };
 
 const LINUS_REAL_PHOTO = path.join(ASSETS_DIR, "20260728_120555.jpg");
-const JASPER_REF_PHOTO = path.join(ASSETS_DIR, "ref-jasper.png");
+const JASPER_REF_PHOTO = path.join(ASSETS_DIR, "jasper-landgraf-portrait.jpg");
 
 const PHOTO_STYLE =
   "Natural authentic European editorial corporate photography, crisp morning daylight, clean modern architectural background with subtle deep royal-blue (#163A8A) and pale-blue (#EFF5FD) accents, warm natural oak and honed slate materials, realistic 35mm lens depth of field, high-end German boutique studio look, zero text, zero readable letters, zero logos, zero watermarks.";
@@ -64,7 +64,7 @@ const LINUS_DESC =
   "the EXACT same young man from the reference photograph (keep his exact facial features, eyes, nose, jawline, and his medium-length wavy brown center-parted hair 100% identical to the reference photo), dressed cleanly in a smart dark royal-blue fine-knit crewneck sweater over a crisp white collar shirt (no logos)";
 
 const JASPER_DESC =
-  "the EXACT same young man from the reference photograph (Jasper, wavy light-brown hair, wearing his crisp light-blue oxford shirt under a dark-navy overshirt)";
+  "the EXACT same young East Asian man from the reference photograph (keep his exact facial features, friendly bright smile, eyes, nose, jawline, and short dark black hair with natural parted bangs 100% identical to the reference photo), dressed cleanly in his dark navy wool blazer over a muted slate-blue knit polo sweater";
 
 const SCENES = [
   // Linus Studio-Porträt für /ueber-uns (aus echtem Foto)

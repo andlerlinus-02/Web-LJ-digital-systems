@@ -35,15 +35,11 @@ scp "config/service_account.json" "${server}:${destDir}/config/service_account.j
 Remove-Item -Force $archive
 
 Write-Host "[4/5] Entpacke, baue Docker-Image ljds-web und starte Container..." -ForegroundColor Yellow
-ssh $server "cd ${destDir} && tar -xzf ljds-deploy.tar.gz && rm -f ljds-deploy.tar.gz && sed -i 's|D:\\\\Projekte\\\\Landing Page Linus\\\\config\\\\service_account.json|/app/config/service_account.json|g' .env && docker compose up -d --build"
+ssh $server "cd ${destDir} && tar -xzf ljds-deploy.tar.gz && rm -f ljds-deploy.tar.gz && sed -i 's|^GOOGLE_APPLICATION_CREDENTIALS=.*|GOOGLE_APPLICATION_CREDENTIALS=/app/config/service_account.json|' .env && docker compose up -d --build"
 
 Write-Host "[5/5] Healthcheck auf IONOS (Web + Gemini Live Relay)..." -ForegroundColor Green
 Start-Sleep -Seconds 4
-ssh $server "docker ps --filter name=ljds-web --format 'table {{.Names}}\t{{.Status}}\t{{.Ports}}'"
-$webCode = ssh $server "curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:3035/"
-$liveHealth = ssh $server "curl -s http://127.0.0.1:3036/health"
-Write-Host "Web HTTP Status: $webCode" -ForegroundColor Cyan
-Write-Host "Live Relay Health: $liveHealth" -ForegroundColor Cyan
+ssh -n -o BatchMode=yes -o ConnectTimeout=10 $server "docker ps --filter name=ljds-web --format 'table {{.Names}}\t{{.Status}}\t{{.Ports}}' && curl -sS -m 15 -o /dev/null -w 'Web HTTP Status: %{http_code}\n' http://127.0.0.1:3035/ && curl -sS -m 15 http://127.0.0.1:3036/health && echo ''"
 Write-Host "============================================================================" -ForegroundColor Cyan
 Write-Host "  Subdomain: https://ljds.alpha-vision-ai.de" -ForegroundColor Cyan
 Write-Host "============================================================================" -ForegroundColor Cyan
