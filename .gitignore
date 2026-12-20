@@ -1,51 +1,25 @@
-# --- Auto-added hygiene rules ---
-.agents/
-.claude/
-__pycache__/
-*.py[cod]
-*.pyc
-.venv/
-venv/
-node_modules/
-.next/
+# Dependencies
+/node_modules
+/.pnp
+.pnp.*
+
+# Next.js
+/.next/
+/out/
+/build
+
+# Environment & Secrets
 .env
-.env.*
-!.env.example
-.credentials/
-*.ppk
-*.pem
-*.key
-*.mp4
-*.mov
-*.avi
-*.mkv
-*.webm
-*.mp3
-*.wav
-*.flac
-*.ogg
-*.m4a
-*.pdf
-*.doc
-*.docx
-*.xls
-*.xlsx
-*.ppt
-*.pptx
-*.zip
-*.tar
-*.gz
-*.7z
-*.rar
-*.eml
-*.fsz
-*.pt
-*.pth
-*.safetensors
-*.gguf
-*.ckpt
-*.onnx
-*.h5
-*.sqlite
-*.sqlite3
-*.db
+.env*.local
+config/service_account.json
+
+# Debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# OS
+.DS_Store
+Thumbs.db
+*.tsbuildinfo
+next-env.d.ts

@@ -1,0 +1,12 @@
+node_modules
+.next
+.git
+.env
+.env*.local
+config/service_account.json
+legacy-draft
+IHK-Vorbereitung
+public/assets/20260728_120555.jpg
+public/assets/email-entlastung-loop.mp4
+public/assets/section-email-entlastung.png
+*.log

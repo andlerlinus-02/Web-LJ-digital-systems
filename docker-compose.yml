@@ -1,0 +1,24 @@
+services:
+  ljds-web:
+    build: .
+    container_name: ljds-web
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      - LIVE_WS_HOST=0.0.0.0
+      - LIVE_WS_PORT=3036
+      - GOOGLE_APPLICATION_CREDENTIALS=/app/config/service_account.json
+    volumes:
+      - ./config/service_account.json:/app/config/service_account.json:ro
+    ports:
+      - "127.0.0.1:3035:3000"
+      - "127.0.0.1:3036:3036"
+    networks:
+      - caddy_network
+
+networks:
+  caddy_network:
+    external: true

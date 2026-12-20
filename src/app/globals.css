@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+
+  /* Edles Königsblau (Royal Blue) Editorial-System */
+  --color-royal-950: #0a1a3a;
+  --color-royal-900: #102859;
+  --color-royal-800: #163a8a;
+  --color-royal-700: #1e4db7;
+  --color-royal-600: #2962e0;
+  --color-royal-200: #bfdbfe;
+  --color-royal-100: #dbeafe;
+  --color-royal-50: #eff5fd;
+  --color-ink-900: #0f1b33;
+  --color-ink-700: #2b3b59;
+  --color-ink-500: #52627a;
+  --color-line: #d8e2f0;
+}
+
+:root {
+  --bg-page: #ffffff;
+  --bg-subtle: #eff5fd;
+  --text-primary: #0f1b33;
+  --text-muted: #52627a;
+  --brand-primary: #1e4db7;
+  --brand-deep: #0a1a3a;
+  --brand-accent: #163a8a;
+  --line-subtle: #d8e2f0;
+}
+
+html {
+  scroll-behavior: smooth;
+  color: var(--text-primary);
+  background-color: var(--bg-page);
+}
+
+body {
+  font-family: var(--font-sans);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
